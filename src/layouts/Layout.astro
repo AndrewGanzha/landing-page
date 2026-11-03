@@ -42,6 +42,7 @@ const isBlog = currentPath === blogHref || currentPath.startsWith(`${blogHref}/`
         <nav class="site-nav">
           <a href={homeHref} aria-current={isHome ? "page" : undefined}>Home</a>
           <a href={blogHref} aria-current={isBlog ? "page" : undefined}>Blog</a>
+          <a href={`${homeHref}#videos`}>Videos</a>
         </nav>
       </div>
     </header>
@@ -115,6 +116,11 @@ const isBlog = currentPath === blogHref || currentPath.startsWith(`${blogHref}/`
     color: var(--color-text);
   }
 
+  .site-nav a:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 6px;
+  }
+
   .site-nav a[aria-current="page"] {
     color: var(--color-text);
   }
@@ -152,5 +158,26 @@ const isBlog = currentPath === blogHref || currentPath.startsWith(`${blogHref}/`
     width: 18px;
     height: 18px;
     color: var(--color-gray);
+  }
+  @media (max-width: 640px) {
+    .site-header__inner {
+      height: auto;
+      min-height: 72px;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    .site-nav {
+      gap: 18px;
+    }
+
+    .site-footer__inner {
+      height: auto;
+      min-height: 88px;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
   }
 </style>
