@@ -1,0 +1,34 @@
+---
+import Layout from "../layouts/Layout.astro";
+import VideoGallery from "../components/VideoGallery.astro";
+---
+
+<Layout title="Videos — HELL WORLD" description="My latest videos, all in one place.">
+  <section class="videos">
+    <div class="container">
+      <p class="eyebrow">Watch</p>
+      <h1 class="videos__title">Videos</h1>
+      <p class="videos__intro">My latest videos, all in one place.</p>
+
+      <VideoGallery />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .videos {
+    padding: 64px 0 96px;
+  }
+
+  .videos__title {
+    margin: 6px 0 14px;
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+
+  .videos__intro {
+    max-width: 56ch;
+    margin-bottom: 48px;
+    color: var(--color-text-dim);
+    font-size: 0.95rem;
+  }
+</style>
